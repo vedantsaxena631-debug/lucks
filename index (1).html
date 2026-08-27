@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A small private world.">
+<title>for Lucks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ambient rain canvas, lives behind everything -->
+<canvas id="rain-canvas"></canvas>
+
+<!-- side chapter thread -->
+<nav class="thread" id="thread" aria-label="Chapters">
+  <div class="thread-line"></div>
+  <ul id="thread-dots"></ul>
+</nav>
+
+<!-- ============ GATE ============ -->
+<section id="gate" class="scene gate">
+  <div class="gate-inner">
+    <p class="eyebrow">a small locked thing</p>
+    <h1 class="gate-title">before you open this&hellip;</h1>
+    <p class="gate-copy">it only opens for one person. type the name I call you.</p>
+    <form id="gate-form" autocomplete="off">
+      <input id="gate-input" type="text" placeholder="..." aria-label="Type the name">
+      <button type="submit">unlock</button>
+    </form>
+    <p class="gate-hint" id="gate-hint">hint: it's not "Lakshita".</p>
+    <button class="gate-skip" id="gate-skip">just let me in</button>
+  </div>
+</section>
+
+<!-- ============ 00 · OPENING ============ -->
+<section id="hero" class="scene hero" data-chapter="opening" data-label="the beginning">
+  <div class="hero-flower" aria-hidden="true">
+    <svg viewBox="0 0 120 160" class="lotus-silhouette"><path d="M60 150 C40 120 20 100 20 70 C20 40 40 20 60 30 C80 20 100 40 100 70 C100 100 80 120 60 150 Z" /></svg>
+  </div>
+  <div class="hero-inner" id="hero-inner">
+    <p class="hero-line line-1">Hey, Lucks&hellip;</p>
+    <p class="hero-line line-2">I made you something.</p>
+    <button class="open-btn" id="open-btn">
+      <span>open</span>
+    </button>
+  </div>
+  <div class="hero-reveal" id="hero-reveal">
+    <h1 class="reveal-title">Happy Birthday,<br><em>Lakshita</em>.</h1>
+    <p class="reveal-sub">Yes, I know. I could have just said that like a normal person.</p>
+    <p class="reveal-sub soft">I didn't want to.</p>
+    <div class="scroll-cue"><span></span><p>scroll, slowly</p></div>
+  </div>
+</section>
+
+<!-- ============ 01 · THE GIRL I KNOW (food) ============ -->
+<section id="food" class="scene chapter" data-chapter="01" data-label="the bhookhi prani">
+  <p class="chapter-number">Chapter 01</p>
+  <h2 class="chapter-title">The Girl I Know</h2>
+  <p class="chapter-intro">Some people have hobbies.<br>You have food.</p>
+
+  <div class="plate" id="plate">
+    <div class="plate-ring"></div>
+    <button class="food-item" data-food="pani puri" style="--x:-120px; --y:-70px;">pani puri</button>
+    <button class="food-item" data-food="pav bhaji" style="--x:110px; --y:-90px;">pav bhaji</button>
+    <button class="food-item" data-food="chole bhature" style="--x:-150px; --y:30px;">chole bhature</button>
+    <button class="food-item" data-food="Maggi" style="--x:140px; --y:20px;">Maggi</button>
+    <button class="food-item" data-food="pizza" style="--x:-90px; --y:120px;">pizza</button>
+    <button class="food-item" data-food="white sauce pasta" style="--x:100px; --y:130px;">white sauce pasta</button>
+    <button class="food-item" data-food="aloo bhujia" style="--x:0px; --y:-140px;">aloo bhujia</button>
+    <button class="food-item" data-food="kaju katli" style="--x:-40px; --y:150px;">kaju katli</button>
+    <button class="food-item" data-food="soan papdi" style="--x:40px; --y:160px;">soan papdi</button>
+    <button class="food-item enemy" data-food="lauki" style="--x:0px; --y:0px;">lauki</button>
+  </div>
+  <p class="plate-caption" id="plate-caption">tap anything. tap the wrong thing at your own risk.</p>
+</section>
+
+<!-- ============ 02 · LAYERS OF YOU ============ -->
+<section id="layers" class="scene chapter" data-chapter="02" data-label="layers of you">
+  <p class="chapter-number">Chapter 02</p>
+  <h2 class="chapter-title">Layers of Lakshita</h2>
+  <p class="chapter-intro">Not one thing. Never just one thing.</p>
+  <div class="layers-grid" id="layers-grid">
+    <!-- injected by JS -->
+  </div>
+</section>
+
+<!-- ============ 03 · IF YOU WERE WEATHER ============ -->
+<section id="weather" class="scene weather-scene" data-chapter="03" data-label="if you were weather">
+  <div class="weather-text">
+    <p class="weather-line" data-line="1">If I had to describe you as weather&hellip;</p>
+    <p class="weather-line big" data-line="2">Rain.</p>
+    <p class="weather-line" data-line="3">Rain can be quiet. Rain can be chaotic.</p>
+    <p class="weather-line" data-line="4">It makes everything feel heavier, sometimes —</p>
+    <p class="weather-line" data-line="5">but it also changes how the whole world smells.</p>
+    <p class="weather-line" data-line="6">It makes people slow down.</p>
+    <p class="weather-line" data-line="7">It makes ordinary moments feel like something worth remembering.</p>
+    <p class="weather-line signature" data-line="8">That's you. That's just you.</p>
+  </div>
+</section>
+
+<!-- ============ 04 · MEMORY MUSEUM ============ -->
+<section id="museum" class="scene chapter museum" data-chapter="04" data-label="the memory museum">
+  <p class="chapter-number">Chapter 04</p>
+  <h2 class="chapter-title">The Memory Museum</h2>
+  <p class="chapter-intro">Walk through slowly. Nothing here is in a hurry.</p>
+
+  <div class="rooms-nav" id="rooms-nav">
+    <button class="room-btn active" data-room="beginning">The Beginning</button>
+    <button class="room-btn" data-room="chaos">Random Chaos</button>
+    <button class="room-btn" data-room="funny">The Funniest Moments</button>
+    <button class="room-btn" data-room="stay">The Days That Stay</button>
+    <button class="room-btn" data-room="keep">Photos I Keep Looking At</button>
+    <button class="room-btn" data-room="loading">Still Loading&hellip;</button>
+  </div>
+
+  <div class="room-panel active" data-room="beginning">
+    <div class="polaroid-grid">
+      <figure class="polaroid tape"><div class="photo-slot" data-hint="your first photo goes here"></div><figcaption>where it started</figcaption></figure>
+    </div>
+  </div>
+  <div class="room-panel" data-room="chaos">
+    <div class="polaroid-grid">
+      <figure class="polaroid pin"><div class="photo-slot" data-hint="the chaotic one"></div><figcaption>no context. none needed.</figcaption></figure>
+    </div>
+  </div>
+  <div class="room-panel" data-room="funny">
+    <div class="polaroid-grid">
+      <figure class="polaroid tape">
+        <div class="photo-slot" data-hint="zoo photo"></div>
+        <figcaption>the zoo</figcaption>
+      </figure>
+      <div class="memory-note">
+        <p>"Zoo gye the bhaiii&hellip; srsly yrr&hellip; itni kid jesi excited hui&hellip; aesa lag raha tha bacchi ko le aaye."</p>
+        <p class="note-sign">And honestly? Those moments &gt;&gt;&gt;</p>
+      </div>
+    </div>
+  </div>
+  <div class="room-panel" data-room="stay">
+    <div class="polaroid-grid">
+      <figure class="polaroid pin"><div class="photo-slot" data-hint="that evening"></div><figcaption>black dress, black heels, ribbon earrings</figcaption></figure>
+      <div class="memory-note">
+        <p>An ordinary evening, and then it wasn't. You in that black dress. The eyeliner. "Oye, yaha!" — and I actually turned around like it was the only sound in the room.</p>
+        <p>Photobooth strips neither of us can pretend we weren't excited about. A little dancing. Holding hands like it was nothing, which is exactly why it wasn't.</p>
+        <p>Then the walk down hostel road, saying bye about four times before either of us actually left.</p>
+        <p class="note-sign">One ordinary evening that became unforgettable.</p>
+      </div>
+    </div>
+  </div>
+  <div class="room-panel" data-room="keep">
+    <div class="polaroid-grid">
+      <figure class="polaroid tape"><div class="photo-slot" data-hint="the one you keep opening"></div><figcaption>this one, again</figcaption></figure>
+    </div>
+  </div>
+  <div class="room-panel" data-room="loading">
+    <div class="polaroid-grid">
+      <figure class="polaroid pin loading-frame"><div class="photo-slot pulse" data-hint="more coming"></div><figcaption>still being made</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 · HER EYES ============ -->
+<section id="eyes" class="scene eyes-scene" data-chapter="05" data-label="her eyes">
+  <div class="eyes-particles" id="eyes-particles"></div>
+  <p class="eyes-text">From a distance, they look almost black.</p>
+  <p class="eyes-text delay">Look closer and there's warmth in them — brown, quiet, easy to miss if you don't stay long enough to see it.</p>
+  <p class="eyes-text delay2 signature">Guarded, until you actually look. That's the whole thing about you, isn't it.</p>
+</section>
+
+<!-- ============ 06 · THE DIARY ============ -->
+<section id="diary" class="scene chapter diary-scene" data-chapter="06" data-label="the diary">
+  <p class="chapter-number">Chapter 06</p>
+  <h2 class="chapter-title">The Diary</h2>
+  <p class="chapter-intro">Some pages are open. A few, you'll have to earn.</p>
+
+  <div class="diary-book" id="diary-book">
+    <div class="diary-tabs" id="diary-tabs"></div>
+    <div class="diary-page" id="diary-page">
+      <div class="page-content" id="page-content"></div>
+      <div class="page-nav">
+        <button id="page-prev" aria-label="Previous page">&larr;</button>
+        <span id="page-indicator">1 / 7</span>
+        <button id="page-next" aria-label="Next page">&rarr;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 · DARKNESS / STARS METAPHOR ============ -->
+<section id="darkstars" class="scene stars-metaphor" data-chapter="07" data-label="a small thought">
+  <div class="metaphor-sky" id="metaphor-sky"></div>
+  <p class="metaphor-text">Sometimes darkness doesn't mean there are no lights.</p>
+  <p class="metaphor-text delay signature">Sometimes it's just what finally lets you see them.</p>
+  <p class="metaphor-text delay2 small">I hope you remember that.</p>
+</section>
+
+<!-- ============ 08 · QUIZ ============ -->
+<section id="quiz" class="scene chapter" data-chapter="08" data-label="how well do you know you">
+  <p class="chapter-number">Chapter 08</p>
+  <h2 class="chapter-title">How Well Do You Know Yourself?</h2>
+  <div class="quiz-box" id="quiz-box"></div>
+</section>
+
+<!-- ============ 09 · 100 LITTLE THINGS ============ -->
+<section id="hundred" class="scene chapter" data-chapter="09" data-label="100 little things">
+  <p class="chapter-number">Chapter 09</p>
+  <h2 class="chapter-title">100 Little Things</h2>
+  <p class="chapter-intro">Not all of them are sweet. Most of them are just true.</p>
+  <div class="deck-wrap">
+    <div class="deck-card" id="deck-card">
+      <p id="deck-text">tap to begin</p>
+      <span class="deck-count" id="deck-count">1 / 40</span>
+    </div>
+    <div class="deck-controls">
+      <button id="deck-prev">&larr;</button>
+      <button id="deck-shuffle">shuffle</button>
+      <button id="deck-next">&rarr;</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 · TIMELINE ============ -->
+<section id="timeline" class="scene chapter" data-chapter="10" data-label="before I knew you">
+  <p class="chapter-number">Chapter 10</p>
+  <h2 class="chapter-title">The Life Before I Knew You</h2>
+  <p class="chapter-intro">There was a whole life happening before I ever got to know you.</p>
+  <div class="timeline-track" id="timeline-track"></div>
+</section>
+
+<!-- ============ 11 · CONSTELLATION OF THINGS YOU LOVE ============ -->
+<section id="loves" class="scene chapter loves-scene" data-chapter="11" data-label="things you love">
+  <p class="chapter-number">Chapter 11</p>
+  <h2 class="chapter-title">Things You Love</h2>
+  <p class="chapter-intro">Tap a star.</p>
+  <div class="constellation" id="constellation"></div>
+  <p class="loves-note" id="loves-note">&nbsp;</p>
+</section>
+
+<!-- ============ 12 · MUSIC ROOM ============ -->
+<section id="music" class="scene chapter music-room" data-chapter="12" data-label="the music room">
+  <p class="chapter-number">Chapter 12</p>
+  <h2 class="chapter-title">The Music Room</h2>
+  <p class="chapter-intro">Old songs, played quietly.</p>
+
+  <div class="player">
+    <div class="vinyl" id="vinyl"><div class="vinyl-label"></div></div>
+    <div class="player-controls">
+      <p class="track-title" id="track-title">Ishq Vala Love</p>
+      <p class="track-sub">add your own file — see the note below</p>
+      <div class="player-buttons">
+        <button id="track-prev" aria-label="Previous track">&#8676;</button>
+        <button id="track-play" aria-label="Play or pause">&#9658;</button>
+        <button id="track-next" aria-label="Next track">&#8677;</button>
+      </div>
+      <input type="range" id="volume" min="0" max="1" step="0.01" value="0.6" aria-label="Volume">
+      <audio id="audio-el" preload="none"></audio>
+    </div>
+  </div>
+  <p class="music-hint">Drop mp3 files into <code>assets/audio/</code> and list them in <code>script.js</code> (look for <code>TRACKS</code>) — nothing plays until you do, and nothing here is copied from anywhere.</p>
+</section>
+
+<!-- ============ 13 · WHY WOULD ANYONE LOVE ME ============ -->
+<section id="whylove" class="scene chapter whylove-scene" data-chapter="13" data-label="why would anyone">
+  <p class="chapter-number">Chapter 13</p>
+  <h2 class="chapter-title">Why Would Anyone Love Me?</h2>
+  <p class="chapter-intro">You keep wondering what someone could possibly love about you.</p>
+  <div class="qualities" id="qualities"></div>
+  <p class="whylove-close signature">The funny thing is — you keep looking for one reason.<br>I keep finding more.</p>
+</section>
+
+<!-- ============ 14 · THINGS YOU DON'T HAVE TO PROVE ============ -->
+<section id="noneed" class="scene noneed-scene" data-chapter="14" data-label="you don't have to prove it">
+  <div class="noneed-list" id="noneed-list"></div>
+</section>
+
+<!-- ============ 15 · NIGHT SKY ============ -->
+<section id="nightsky" class="scene chapter nightsky-scene" data-chapter="15" data-label="the night sky">
+  <p class="chapter-number">Chapter 15</p>
+  <h2 class="chapter-title">The Night Sky</h2>
+  <p class="chapter-intro">Tap every star.</p>
+  <div class="star-field" id="star-field"></div>
+  <p class="nightsky-msg" id="nightsky-msg"></p>
+</section>
+
+<!-- ============ 16 · THINGS I LEARNED FROM YOU ============ -->
+<section id="learned" class="scene chapter" data-chapter="16" data-label="things I learned">
+  <p class="chapter-number">Chapter 16</p>
+  <h2 class="chapter-title">Things I Learned From You</h2>
+  <p class="chapter-intro">Knowing you made me notice things about myself, too.</p>
+  <ul class="learned-list" id="learned-list"></ul>
+</section>
+
+<!-- ============ 17 · FINAL LETTER ============ -->
+<section id="letter" class="scene chapter letter-scene" data-chapter="17" data-label="a letter">
+  <div class="envelope" id="envelope">
+    <div class="envelope-flap"></div>
+    <p class="envelope-label">open when ready</p>
+  </div>
+  <div class="letter-paper" id="letter-paper">
+    <p>Beautiful is the least interesting thing about you. I mean that.</p>
+    <p>I've watched you act strong on days you were quietly falling apart, and soft on days you didn't think you had it in you. You get ridiculously excited over the smallest things — and somehow that's one of my favourite parts of you. You write things down like the world needs to hear them eventually, even if it's only ever you reading them back.</p>
+    <p>You take your time trusting people. I used to think that was distance. Now I think it's just care, worn as armour. And when you finally do open up, it's never small — it's real, and it's generous, and I don't take it lightly.</p>
+    <p>I'm not writing this to ask you anything, or to make today about a question. I just want you to know: I care about you, deeply, and I'm grateful — genuinely, uncomplicatedly grateful — that you're in my life. I want to understand you, not manage you. I want things calm, and easy, and honest between us. That's all. That's enough.</p>
+    <p class="letter-sign">— Vedant</p>
+  </div>
+</section>
+
+<!-- ============ 18 · FINAL MESSAGE ============ -->
+<section id="final" class="scene final-scene" data-chapter="18" data-label="happy birthday">
+  <div class="final-flower" aria-hidden="true">
+    <svg viewBox="0 0 120 160" class="lotus-silhouette"><path d="M60 150 C40 120 20 100 20 70 C20 40 40 20 60 30 C80 20 100 40 100 70 C100 100 80 120 60 150 Z" /></svg>
+  </div>
+  <h2 class="final-title">Happy Birthday, Lucks.</h2>
+  <p class="final-line">I hope this year gives you more reasons to smile than you can count.</p>
+  <p class="final-line list">Keep reading. Keep writing. Keep dancing. Keep learning.<br>Keep getting ridiculously excited about little things.<br>Keep being you.</p>
+  <p class="final-line">And please&hellip; stay away from lauki.</p>
+  <p class="final-sign">— Vedant</p>
+</section>
+
+<!-- ============ POST CREDITS ============ -->
+<section id="secret" class="scene secret-scene" data-chapter="19" data-label="psst">
+  <div id="secret-locked">
+    <p class="psst">Psst&hellip;</p>
+    <button id="secret-open">still here?</button>
+  </div>
+  <div id="secret-open-panel" class="hidden">
+    <h3>the website isn't over.</h3>
+    <ul id="secret-list"></ul>
+    <p class="secret-close">Okay NOW I'm done.</p>
+    <p class="secret-close small">Probably.</p>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
